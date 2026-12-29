@@ -53,3 +53,7 @@
 2. Render üzerinden **New + > Web Service** oluşturun.
 3. **Build Command:** `npm install` — **Start Command:** `npm start`.
 4. **Environment Variables** içine `SESSION_SECRET` değişkenini ekleyin (`server.js` otomatik olarak `process.env.PORT || 3000` kullanır).
+
+## Canlı Demo
+
+[https://homemake-food.onrender.com](https://homemake-food.onrender.com)
