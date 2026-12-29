@@ -1,0 +1,19 @@
+{
+  "name": "homemade-food",
+  "version": "1.0.0",
+  "description": "Ev Lezzetleri - Ev Yapımı Yemek Pazaryeri Web Uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

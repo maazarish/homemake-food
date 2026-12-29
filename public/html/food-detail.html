@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ev yapımı yemeğin içeriğini, fiyatını, aşçısını ve müşteri değerlendirmelerini inceleyip sipariş verin.">
+  <title>Yemek Detayı - Ev Lezzetleri</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe atla</a>
+
+  <header id="navbar" class="site-header"></header>
+
+  <main id="main-content" class="container my-5 flex-grow-1">
+    <nav class="mb-3" aria-label="Sayfa içi bağlantılar">
+      <a href="/html/index.html" class="small fw-semibold text-decoration-none me-3">
+        <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>Yemeklere Dön
+      </a>
+      <a href="#reviews-section" class="small fw-semibold text-decoration-none">
+        <i class="fa-solid fa-star me-1" aria-hidden="true"></i>Değerlendirmelere Git
+      </a>
+    </nav>
+
+    <div id="alert-container" role="status" aria-live="polite"></div>
+
+    <div id="food-detail-wrapper" class="row g-4 d-none">
+      <article class="col-12 col-md-7" aria-labelledby="food-title">
+        <div class="dashboard-card p-4">
+          <figure class="food-detail-figure mb-3">
+            <img id="food-image" src="/images/hero-banner.jpg" alt="Yemek görseli" class="food-detail-img">
+            <figcaption id="food-caption" class="visually-hidden"></figcaption>
+          </figure>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span id="food-category" class="badge badge-category"></span>
+            <span id="food-city" class="badge bg-light text-dark border"></span>
+          </div>
+          <h1 id="food-title" class="h2 fw-bold mb-2"></h1>
+          <p id="food-cook" class="text-muted mb-3"></p>
+          <p id="food-description" class="mb-4"></p>
+          <p id="food-price" class="food-card-price fs-3 mb-0"></p>
+        </div>
+      </article>
+
+      <aside class="col-12 col-md-5 food-detail-sidebar" aria-label="Sipariş ve değerlendirme alanı">
+        <section id="order-section" class="dashboard-card p-4" aria-labelledby="order-heading">
+          <h2 id="order-heading" class="h4 section-heading mb-3">Sipariş Ver</h2>
+          <div id="order-container"></div>
+        </section>
+
+        <section id="reviews-section" class="dashboard-card p-4" aria-labelledby="reviews-heading">
+          <h2 id="reviews-heading" class="h4 section-heading mb-3">Değerlendirmeler</h2>
+          <div id="reviews-list" class="reviews-scroll mb-3"></div>
+          <div id="review-form-container"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer mt-auto"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/pages/food-detail.js"></script>
+</body>
+</html>

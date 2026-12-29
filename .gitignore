@@ -1,0 +1,12 @@
+node_modules/
+database/*.sqlite*
+.DS_Store
+.env
+ev-lezzetleri/
+ev-lezzetleri.zip
+scripts/
+
+node_modules/
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,648 @@
+/* =====================================================
+   Ev Lezzetleri - Ana Stil Dosyası
+   SWE 307 Web Tasarımı ve Programlama Standartları
+   Temiz, duyarlı (responsive) ve Bootstrap 5 uyumlu
+   ===================================================== */
+
+/* === Renk ve Tasarım Değişkenleri === */
+:root {
+  --ana-renk: #b8432e;
+  --ana-renk-koyu: #9c3523;
+  --ikincil-renk: #3b7a57;
+  --ikincil-renk-koyu: #2e6245;
+  --arka-plan: #faf7f2;
+  --yuzey-rengi: #ffffff;
+  --satir-alternatif: #f7f3ec;
+  --satir-hover: #f0e8dc;
+  --yazi-rengi: #2b2623;
+  --ikincil-yazi: #665e57;
+  --kenarlik-rengi: #e6dfd5;
+  --altin-yildiz: #d98a00;
+  --yaricap: 8px;
+  --golge-hafif: 0 2px 8px rgba(43, 38, 35, 0.06);
+  --golge-hover: 0 8px 20px rgba(43, 38, 35, 0.12);
+}
+
+/* === Genel Sayfa Düzeni === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--arka-plan);
+  color: var(--yazi-rengi);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Erişilebilirlik: Klavye ile içeriğe atlama bağlantısı */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background-color: var(--ana-renk);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--yaricap);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  color: #ffffff;
+  outline: 3px solid var(--yazi-rengi);
+  outline-offset: 2px;
+}
+
+/* Genel bağlantı durumları (pseudo-classes) */
+a:link,
+a:visited {
+  color: var(--ana-renk);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ana-renk-koyu);
+}
+
+a:active {
+  color: #7d2819;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ana-renk);
+  outline-offset: 2px;
+}
+
+.text-brand {
+  color: var(--ana-renk);
+  font-weight: 600;
+}
+
+.text-brand:hover {
+  color: var(--ana-renk-koyu);
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+/* === Üst Başlık ve Menü (Header & Navbar) === */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.site-navbar {
+  background-color: var(--yuzey-rengi);
+  border-bottom: 1px solid var(--kenarlik-rengi);
+  box-shadow: var(--golge-hafif);
+}
+
+.site-navbar .navbar-brand {
+  color: var(--ana-renk);
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+
+.site-navbar .navbar-brand:link,
+.site-navbar .navbar-brand:visited {
+  color: var(--ana-renk);
+}
+
+.site-navbar .navbar-brand:hover,
+.site-navbar .navbar-brand:focus {
+  color: var(--ana-renk-koyu);
+}
+
+.site-navbar .nav-link {
+  color: var(--yazi-rengi);
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.site-navbar .nav-link:link,
+.site-navbar .nav-link:visited {
+  color: var(--yazi-rengi);
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:active,
+.site-navbar .nav-link.active {
+  color: var(--ana-renk);
+}
+
+.site-navbar .nav-link.active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background-color: var(--ana-renk);
+  border-radius: 2px;
+  margin-top: 2px;
+}
+
+.navbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* === Alt Bilgi (Footer) === */
+.site-footer {
+  background-color: var(--yuzey-rengi);
+  color: var(--ikincil-yazi);
+  border-top: 1px solid var(--kenarlik-rengi);
+  padding: 1.75rem 0;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+}
+
+.footer-links a:link,
+.footer-links a:visited {
+  color: var(--ikincil-yazi);
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.footer-links a:hover,
+.footer-links a:active {
+  color: var(--ana-renk);
+  text-decoration: underline;
+}
+
+/* === Ana Sayfa Giriş ve Arama Alanı (Hero) === */
+.hero {
+  background-color: var(--yuzey-rengi);
+  border: 1px solid var(--kenarlik-rengi);
+  border-radius: var(--yaricap);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--golge-hafif);
+}
+
+.hero-title {
+  font-weight: 700;
+  color: var(--yazi-rengi);
+}
+
+.hero-subtitle {
+  color: var(--ikincil-yazi);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-search {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.bookmark-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.bookmark-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bookmark-links a:hover {
+  text-decoration: underline;
+}
+
+/* === Bölüm Başlıkları (pseudo-element ::after vurgusu) === */
+.section-heading {
+  font-weight: 700;
+  color: var(--yazi-rengi);
+  position: relative;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background-color: var(--ana-renk);
+  border-radius: 2px;
+  margin-top: 0.4rem;
+}
+
+.section-heading-center::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Kategori Filtre Çubuğu (Flexbox) */
+.category-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* === Yemek ve İçecek Kartları === */
+.food-card {
+  background-color: var(--yuzey-rengi);
+  border: 1px solid var(--kenarlik-rengi);
+  border-radius: var(--yaricap);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--golge-hafif);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--golge-hover);
+}
+
+.food-card-figure {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--satir-alternatif);
+}
+
+.food-card-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover .food-card-img {
+  transform: scale(1.03);
+}
+
+.food-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.food-card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--yazi-rengi);
+}
+
+.food-card-cook {
+  color: var(--ikincil-yazi);
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.food-card-price {
+  color: var(--ana-renk);
+  font-weight: 700;
+}
+
+.food-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.food-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.food-detail-figure {
+  overflow: hidden;
+  border-radius: var(--yaricap);
+  border: 1px solid var(--kenarlik-rengi);
+  background-color: var(--satir-alternatif);
+}
+
+.food-detail-img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-banner-img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--yaricap);
+}
+
+/* === Form Kapsayıcı Genişlikleri === */
+.form-container-sm {
+  max-width: 460px;
+}
+
+.form-container-md {
+  max-width: 500px;
+}
+
+.form-container-xl {
+  max-width: 640px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* === Butonlar ve Etiketler === */
+.btn-primary {
+  background-color: var(--ana-renk);
+  border-color: var(--ana-renk);
+  color: #ffffff;
+}
+
+.btn-primary:link,
+.btn-primary:visited {
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--ana-renk-koyu) !important;
+  border-color: var(--ana-renk-koyu) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-primary {
+  color: var(--ana-renk);
+  border-color: var(--ana-renk);
+  background-color: transparent;
+}
+
+.btn-outline-primary:link,
+.btn-outline-primary:visited {
+  color: var(--ana-renk);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active,
+.btn-outline-primary.active {
+  background-color: var(--ana-renk);
+  border-color: var(--ana-renk);
+  color: #ffffff;
+}
+
+.btn-outline-olive {
+  color: var(--ikincil-renk);
+  border-color: var(--ikincil-renk);
+  background-color: transparent;
+}
+
+.btn-outline-olive:link,
+.btn-outline-olive:visited {
+  color: var(--ikincil-renk);
+}
+
+.btn-outline-olive:hover,
+.btn-outline-olive:focus,
+.btn-outline-olive:active,
+.btn-outline-olive.active {
+  background-color: var(--ikincil-renk);
+  border-color: var(--ikincil-renk);
+  color: #ffffff;
+}
+
+.badge-category {
+  background-color: var(--ikincil-renk);
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35em 0.65em;
+}
+
+.cart-nav-link {
+  text-decoration: none;
+}
+
+/* === Form Odak Stilleri === */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ana-renk);
+  box-shadow: 0 0 0 0.18rem rgba(184, 67, 46, 0.2);
+}
+
+/* === Panel Kartları, Tablolar ve Yorumlar === */
+.dashboard-card {
+  background-color: var(--yuzey-rengi);
+  border: 1px solid var(--kenarlik-rengi);
+  border-radius: var(--yaricap);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--golge-hafif);
+}
+
+.data-table-wrap {
+  overflow: auto;
+  width: 100%;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+}
+
+.data-table thead th {
+  background-color: var(--satir-alternatif);
+  color: var(--yazi-rengi);
+  font-weight: 700;
+  border-bottom: 2px solid var(--kenarlik-rengi);
+  padding: 0.75rem;
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--kenarlik-rengi);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--satir-alternatif);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--satir-hover);
+}
+
+.table-thumb {
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.cart-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.qty-control {
+  width: 112px;
+}
+
+.status-select {
+  max-width: 170px;
+}
+
+/* Adım Kartları (Hakkımızda sayfası) */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
+.step-icon {
+  font-size: 1.75rem;
+  color: var(--ana-renk);
+  margin-bottom: 0.75rem;
+}
+
+/* Değerlendirmeler */
+.reviews-scroll {
+  max-height: 360px;
+  overflow: auto;
+  padding-right: 0.25rem;
+}
+
+.review-item {
+  border-bottom: 1px solid var(--kenarlik-rengi);
+  padding: 0.85rem 0;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.star-rating {
+  color: var(--altin-yildiz);
+  letter-spacing: 1px;
+}
+
+/* İletişim Bilgi Kutusu (Aside) */
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.info-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.info-list-item i {
+  color: var(--ana-renk);
+  margin-top: 0.2rem;
+  width: 1.1rem;
+  text-align: center;
+}
+
+/* === Tablet ve Mobil Uyumluluk (Responsive) === */
+@media (max-width: 992px) {
+  .navbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--kenarlik-rengi);
+  }
+
+  .navbar-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-navbar .nav-link.active::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 1.5rem 1rem;
+  }
+
+  .food-card-img {
+    height: 165px;
+  }
+
+  .site-navbar .navbar-brand {
+    font-size: 1.15rem;
+  }
+
+  .dashboard-card {
+    padding: 1.15rem;
+  }
+
+  .food-detail-sidebar {
+    order: 2;
+  }
+}
